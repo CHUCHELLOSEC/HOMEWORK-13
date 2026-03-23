@@ -49,7 +49,7 @@ class Order {
 
     public Order(String customer, Product[] basket) {
         this.customer = customer;
-        this.basket = basket.clone(); // защита от внешних изменений
+        this.basket = basket.clone(); // защита от внешних изменений.
     }
 
     @Override
@@ -65,7 +65,7 @@ class Order {
         if (!Objects.equals(customer, order.customer)) return false;
         if (basket.length != order.basket.length) return false;
         for (int i = 0; i < basket.length; i++) {
-            // Сравниваем элементы, учитывая возможность null
+            // Сравниваем элементы, учитывая возможность null.
             if (!Objects.equals(basket[i], order.basket[i])) return false;
         }
         return true;
@@ -84,7 +84,7 @@ public class Main {
         System.out.println("=== Тест товаров ===");
         Product phone = new Product(1, "Смартфон", 50000, "Электроника");
         Product laptop = new Product(2, "Ноутбук", 80000, "Электроника");
-        Product samePhone = new Product(1, "Телефон", 45000, "Электроника"); // тот же id и категория
+        Product samePhone = new Product(1, "Телефон", 45000, "Электроника"); // тот же id и категория.
         Product tablet = new Product(3, "Планшет", 30000, "Электроника");
         Product otherCategory = new Product(1, "Смартфон", 50000, "Бытовая техника");
 
@@ -95,12 +95,12 @@ public class Main {
         System.out.println(otherCategory);
 
         System.out.println("\nСравнение товаров:");
-        System.out.println("phone.equals(samePhone): " + phone.equals(samePhone));     // true
-        System.out.println("phone.equals(laptop): " + phone.equals(laptop));           // false
-        System.out.println("phone.equals(otherCategory): " + phone.equals(otherCategory)); // false
-        System.out.println("phone.equals(null): " + phone.equals(null));               // false
+        System.out.println("phone.equals(samePhone): " + phone.equals(samePhone));     // true.
+        System.out.println("phone.equals(laptop): " + phone.equals(laptop));           // false.
+        System.out.println("phone.equals(otherCategory): " + phone.equals(otherCategory)); // false.
+        System.out.println("phone.equals(null): " + phone.equals(null));               // false.
 
-        // ------------------- ТЕСТИРОВАНИЕ ЗАКАЗОВ -------------------
+        // ------------------- ТЕСТИРОВАНИЕ ЗАКАЗОВ. -------------------
         System.out.println("\n=== Тест заказов ===");
         Product[] basket1 = {phone, laptop};
         Product[] basket2 = {phone, laptop};
@@ -120,10 +120,10 @@ public class Main {
         System.out.println(order5);
 
         System.out.println("\nСравнение заказов:");
-        System.out.println("order1.equals(order2): " + order1.equals(order2)); // true (одинаковые)
-        System.out.println("order1.equals(order3): " + order1.equals(order3)); // false (разные клиенты)
-        System.out.println("order1.equals(order4): " + order1.equals(order4)); // false (разные корзины)
-        System.out.println("order1.equals(order5): " + order1.equals(order5)); // false (разная длина корзины)
+        System.out.println("order1.equals(order2): " + order1.equals(order2)); // true (одинаковые.)
+        System.out.println("order1.equals(order3): " + order1.equals(order3)); // false (разные клиенты.)
+        System.out.println("order1.equals(order4): " + order1.equals(order4)); // false (разные корзины.)
+        System.out.println("order1.equals(order5): " + order1.equals(order5)); // false (разная длина корзины.)
         System.out.println("order1.equals(null): " + order1.equals(null));     // false
     }
 }
